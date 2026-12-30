@@ -1,8 +1,9 @@
 import axios from 'axios';
 
 const DEFAULT_BACKEND_URL = 'https://fixion.onrender.com/api/v1';
+const PROXY_PATH = '/api/backend';
 const API_URLS = [...new Set([
-  process.env.NEXT_PUBLIC_BACKEND_PRIMARY || DEFAULT_BACKEND_URL,
+  typeof window !== 'undefined' ? PROXY_PATH : (process.env.NEXT_PUBLIC_BACKEND_PRIMARY || DEFAULT_BACKEND_URL,)
   process.env.NEXT_PUBLIC_BACKEND_FALLBACK || DEFAULT_BACKEND_URL,
 ].filter(Boolean))];
 
